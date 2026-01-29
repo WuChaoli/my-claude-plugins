@@ -2,6 +2,5 @@
   "name": "claude-memory",
   "version": "1.0.0",
   "description": "Automatic context management and compression plugin",
-  "commands": "./commands",
   "hooks": "./hooks/hooks.json"
 }
