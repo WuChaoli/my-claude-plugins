@@ -1,59 +1,61 @@
 ---
-type: command
+description: Archive current memory files (.tmp, .sessiontmp, .tmp.index)
+argument-hint: Optional archive directory path
+allowed-tools: Bash, Read, Write, Glob
 ---
 
 # memory-archive
 
-归档当前维护的 `.tmp`、`.sessiontmp` 和 `.tmp.index` 文件。
+Archive and clear currently maintained `.tmp`, `.sessiontmp`, and `.tmp.index` files.
 
-## 功能
+## Functionality
 
-归档操作会执行以下步骤：
+The archive operation performs the following steps:
 
-1. 检查 `.claude/auto-memory/.tmp` 文件
-   - 如果存在，归档到 `.claude/archived/memory-<timestamp>.md`
-   - 删除原文件
+1. Check `.claude/auto-memory/.tmp` file
+   - If exists, archive to `.claude/archived/memory-<timestamp>.md`
+   - Delete the original file
 
-2. 检查 `.claude/auto-memory/.sessiontmp` 文件
-   - 如果存在，归档到 `.claude/archived/session-<timestamp>.jsonl`
-   - 删除原文件
+2. Check `.claude/auto-memory/.sessiontmp` file
+   - If exists, archive to `.claude/archived/session-<timestamp>.jsonl`
+   - Delete the original file
 
-3. 检查 `.claude/auto-memory/.tmp.index` 文件
-   - 如果存在，归档到 `.claude/archived/index-<timestamp>.json`
-   - 删除原文件
+3. Check `.claude/auto-memory/.tmp.index` file
+   - If exists, archive to `.claude/archived/index-<timestamp>.json`
+   - Delete the original file
 
-4. 显示归档结果
+4. Display archive results
 
-## 使用方法
+## Usage
 
-直接在 Claude Code 中执行：
+Execute directly in Claude Code:
 
 ```
 /memory-archive
 ```
 
-## 示例
+## Example
 
 ```
 User: /memory-archive
 
-Claude: 归档操作完成！
-已归档 3 个文件：
+Claude: Archive operation completed!
+Archived 3 files:
   - /path/to/.claude/archived/memory-1705000000000.md
   - /path/to/.claude/archived/session-1705000000000.jsonl
   - /path/to/.claude/archived/index-1705000000000.json
 ```
 
-## 注意事项
+## Notes
 
-- 归档操作会清空原始文件
-- 归档文件使用时间戳命名，避免冲突
-- 归档操作会自动创建归档目录
-- 如果文件不存在，会跳过并提示
+- Archive operation clears the original files
+- Archived files are named with timestamps to avoid conflicts
+- Archive directory is automatically created
+- Files that don't exist are skipped with a notification
 
-## 相关文件
+## Related Files
 
-- `.claude/auto-memory/.tmp` - 压缩后的上下文
-- `.claude/auto-memory/.sessiontmp` - session 备份
-- `.claude/auto-memory/.tmp.index` - 压缩索引
-- `.claude/archived/` - 归档目录
+- `.claude/auto-memory/.tmp` - Compressed context
+- `.claude/auto-memory/.sessiontmp` - Session backup
+- `.claude/auto-memory/.tmp.index` - Compression index
+- `.claude/archived/` - Archive directory
