@@ -1,0 +1,51 @@
+# Source code
+src/
+*.ts
+tsconfig.json
+
+# Development files
+test/
+tests/
+*.test.ts
+*.spec.ts
+
+# Documentation (keep README)
+!README.md
+CLAUDE.md
+SETUP_GUIDE.md
+IMPLEMENTATION_SUMMARY.md
+VERIFICATION_REPORT.md
+*.md
+
+# Build files (keep compiled JS)
+dist/**/*.ts
+dist/**/*.ts.map
+
+# Development configs
+.eslintrc*
+.prettierrc*
+.editorconfig
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Claude local
+.claude/*.local.md
+
+# Node modules
+node_modules/
+
+# NPM
+package-lock.json
+npm-debug.log*
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml

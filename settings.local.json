@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": ["Bash(*)", "Read", "Write", "Glob"]
+  },
+  "memory": {
+    "threshold": {
+      "type": "percentage",
+      "value": 60
+    },
+    "compression": {
+      "strategy": "pre-compression",
+      "firstStage": {
+        "keepRatio": 0.5,
+        "strategy": "selective"
+      },
+      "secondStage": {
+        "keepRatio": 0.35,
+        "strategy": "comprehensive"
+      },
+      "secondStageThreshold": 0.4
+    },
+    "fileManagement": {
+      "tmpMode": "overwrite"
+    },
+    "paths": {
+      "autoMemoryDir": ".claude/auto-memory",
+      "tempFile": ".tmp",
+      "tempIndexFile": ".tmp.index",
+      "sessionTempFile": ".sessiontmp",
+      "archiveDir": ".claude/archived"
+    }
+  }
+}

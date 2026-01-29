@@ -1,0 +1,23 @@
+{
+  "description": "自动上下文记忆管理 Hooks",
+  "hooks": {
+    "SessionStart": [{
+      "type": "command",
+      "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/load-session.sh",
+      "timeout": 30,
+      "description": "加载之前的 session 备份"
+    }],
+    "SessionEnd": [{
+      "type": "command",
+      "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/save-session.sh",
+      "timeout": 30,
+      "description": "保存当前 session 到 .sessiontmp"
+    }],
+    "PreCompact": [{
+      "type": "command",
+      "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/handle-compact.sh",
+      "timeout": 60,
+      "description": "触发压缩和持久化"
+    }]
+  }
+}
